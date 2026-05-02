@@ -70,3 +70,27 @@ export function fileTemplateFromMedia(media: commonFile): AppFile | null {
 
     return new AppFile(media)
 }
+
+export function getActiveUsersSorted(users) {
+  if (!Array.isArray(users)) {
+    throw new Error("Invalid input: users must be an array");
+  }
+
+  return users
+    .filter(user => user.isActive === true)
+    .sort((a, b) => a.age - b.age)
+    .map(user => ({
+      id: user.id,
+      name: user.name.trim(),
+      age: user.age
+    }));
+}
+
+// Sample usage
+const users = [
+  { id: 1, name: " Alice ", age: 30, isActive: true },
+  { id: 2, name: "Bob", age: 25, isActive: false },
+  { id: 3, name: "Charlie", age: 35, isActive: true }
+];
+
+console.log(getActiveUsersSorted(users));
